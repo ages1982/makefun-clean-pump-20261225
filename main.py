@@ -15,12 +15,16 @@ below zero, so capital preservation beats chasing every launch.
   creator has not sold, price up 1.6x-2.6x from creation (momentum
   confirmed, not yet parabolic), real reserve deep enough that the
   stake fits under the size cap.
-- Fast mechanical exits: 7% hard stop, 45% take-profit,
-  trailing stop armed at +22% giving back 8%, creator-sell
+- Fast mechanical exits: 5% hard stop, 35% take-profit,
+  trailing stop armed at +15% giving back 6%, creator-sell
   or liquidity-collapse exit, stale/time caps, full flatten late in
   the 6h window so paper gains are locked, not ridden back down.
 - Filters relax in steps only if too few coins have traded, so the
   20-coin guardrail stays reachable without loosening early quality.
+Revision: exits tightened (5% stop, 35% take, trail armed +15% giving
+back 6%) after reviewing this sprint scored entries: most finished
+negative, so cutting losers faster and banking gains earlier matters
+more than riding for a larger move.
 """
 import sys, json, math
 from collections import deque
@@ -28,10 +32,10 @@ from collections import deque
 SOL = 1_000_000_000
 STAKE = 120_000_000          # 0.12 SOL paper stake per coin
 MIN_BUY = 20_000_000
-STOP = 0.07
-TAKE = 0.45
-TRAIL_ARM = 0.22
-TRAIL_GIVE = 0.08
+STOP = 0.05
+TAKE = 0.35
+TRAIL_ARM = 0.15
+TRAIL_GIVE = 0.06
 TIME_CAP = 600               # slots held at most
 MAX_AGE = 300                # only coins this young may be entered
 BUY_SLIP = 800
